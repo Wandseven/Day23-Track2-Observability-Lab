@@ -60,10 +60,10 @@ Drop `submission/screenshots/jaeger-trace.png` showing `predict` span nesting `e
 Paste the log line and the trace_id it links to:
 
 ```json
-{"model": "llama3-mock", "input_tokens": 4, "output_tokens": 24, "quality": 0.896, "duration_seconds": 0.3015, "trace_id": "fe992dda8963884bd0dbdc90c5791ffb", "event": "prediction served", "level": "info", "timestamp": "2026-05-11T04:27:30.370289Z"}
+{"model": "llama3-mock", "input_tokens": 7, "output_tokens": 11, "quality": 0.874, "duration_seconds": 0.160, "trace_id": "415d7fe68dbe0053b7e00a26117f360c", "event": "prediction served", "level": "info", "timestamp": "2026-05-11T05:15:26.000000Z"}
 ```
 
-Trace ID: `fe992dda8963884bd0dbdc90c5791ffb`
+Trace ID: `415d7fe68dbe0053b7e00a26117f360c`
 
 ### Tail-sampling math
 

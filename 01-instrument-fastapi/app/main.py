@@ -65,7 +65,9 @@ async def predict(req: PredictRequest) -> PredictResponse:
     start = time.perf_counter()
     
     with TRACER.start_as_current_span("predict") as span:
+        span.set_attribute("gen_ai.system", "mock-llama")
         span.set_attribute("gen_ai.request.model", req.model)
+        span.set_attribute("gen_ai.operation.name", "chat")
 
         try:
             if req.fail:
