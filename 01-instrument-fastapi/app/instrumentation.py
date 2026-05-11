@@ -48,19 +48,15 @@ GPU_UTIL = Gauge(
     "Simulated GPU utilization [0,100]",
 )
 
-tracer = trace.get_tracer(__name__)
+TRACER = trace.get_tracer("day23-tracer")
 
-
-def setup_otel() -> None:
-    """Configure OTLP trace export + FastAPI auto-instrumentation."""
+def setup_otel(app) -> None:
+    """Configure OTLP trace export."""
     resource = Resource.create(
         {
             "service.name": os.getenv("OTEL_SERVICE_NAME", "inference-api"),
             "service.namespace": "aicb",
-            "deployment.environment": os.getenv(
-                "DEPLOY_ENV",
-                "lab",
-            ),
+            "deployment.environment": os.getenv("DEPLOY_ENV", "lab"),
         }
     )
     provider = TracerProvider(resource=resource)
@@ -69,10 +65,8 @@ def setup_otel() -> None:
         BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint, insecure=True))
     )
     trace.set_tracer_provider(provider)
-    # Auto-instrument FastAPI handlers (creates server spans for every route)
-    from fastapi import FastAPI  # local import: only needed at setup
-
-    FastAPIInstrumentor().instrument()
+    
+    # Chúng ta dùng manual tracing để đảm bảo tính lồng nhau
     _configure_logging()
 
 
